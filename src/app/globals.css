@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #8b3a1e;
+  --color-brand-dark: #6a2a14;
+  --color-brand-soft: #f6e6dc;
+  --color-gold: #c9973f;
+  --color-cream: #fbf7f1;
+  --color-ink: #221d19;
+  --font-display: "Georgia", "Times New Roman", serif;
+}
+
+@layer components {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-brand);
+    padding: 0.75rem 1.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-brand-dark);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(34 29 25 / 0.2);
+    background: #fff;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-ink);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #d6d3d1;
+    background: #fff;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.875rem;
+    outline: none;
+  }
+
+  .field:focus {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(139 58 30 / 0.15);
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #44403c;
+  }
+
+  .card {
+    border-radius: 1rem;
+    border: 1px solid #e7e5e4;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  }
+}

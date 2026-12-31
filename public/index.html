@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bella Sacs | Sacs à main pour femmes au Cameroun</title>
+  <meta name="description" content="Sacs à main, bandoulières, pochettes et cabas pour femmes, livrés à Douala, Yaoundé et partout au Cameroun. Paiement MTN MoMo et Orange Money." />
+  <style>
+    :root {
+      --brand: #8b3a1e;
+      --brand-dark: #6a2a14;
+      --gold: #c9973f;
+      --cream: #fbf7f1;
+      --ink: #221d19;
+      --muted: #78716c;
+      --line: #e7e5e4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    h1, h2, h3, .logo { font-family: Georgia, "Times New Roman", serif; }
+    .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brand); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 600; transition: background-color .2s, border-color .2s, color .2s; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-light { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .4); color: #fff; }
+    .btn-light:hover { background: #fff; color: var(--ink); }
+    .btn-white { margin-top: 28px; background: #fff; color: var(--ink); }
+    .btn-white:hover { background: var(--gold); }
+
+    /* En-tête */
+    .topbar { background: var(--ink); color: rgba(255, 255, 255, .9); font-size: 12px; text-align: center; padding: 8px 16px; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(251, 247, 241, .96); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; gap: 28px; padding-top: 16px; padding-bottom: 16px; }
+    .logo { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+    .logo span { color: var(--brand); }
+    .nav-links { display: flex; gap: 20px; margin-left: auto; font-size: 14px; font-weight: 500; color: #44403c; }
+    .nav-links a:hover, .nav-actions a:hover { color: var(--brand); }
+    .nav-actions { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+
+    /* Accueil */
+    .hero { position: relative; overflow: hidden; background: var(--ink); color: #fff; }
+    .hero > img { position: absolute; inset: 0; z-index: 0; opacity: .8; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(34, 29, 25, .9), rgba(34, 29, 25, .55) 55%, rgba(34, 29, 25, 0)); }
+    .hero-inner { position: relative; z-index: 2; min-height: 72vh; display: flex; flex-direction: column; justify-content: center; padding-top: 96px; padding-bottom: 96px; }
+    .hero .eyebrow { color: var(--gold); font-size: 14px; letter-spacing: .25em; }
+    .hero h1 { margin: 16px 0 0; max-width: 680px; font-size: clamp(40px, 6vw, 60px); font-weight: 600; line-height: 1.1; }
+    .lead { margin: 20px 0 0; max-width: 560px; font-size: 18px; color: rgba(255, 255, 255, .85); }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+    .promises { background: #fff; border-bottom: 1px solid var(--line); }
+    .promise-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 32px; padding-bottom: 32px; }
+    .promise { display: flex; align-items: flex-start; gap: 12px; }
+    .promise svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--brand); }
+    .promise strong { display: block; font-size: 14px; }
+    .promise small { font-size: 12px; color: var(--muted); }
+
+    .block { padding: 64px 0; }
+    .block-top { padding-top: 0; }
+    .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+    .head h2 { margin: 8px 0 0; font-size: 32px; font-weight: 600; }
+    .more-link { font-size: 14px; font-weight: 600; color: var(--brand); }
+    .more-link:hover { text-decoration: underline; }
+
+    .collections { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .coll { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--line); }
+    .coll img { position: absolute; inset: 0; transition: transform .5s; }
+    .coll:hover img { transform: scale(1.05); }
+    .coll::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(34, 29, 25, .85), rgba(34, 29, 25, .2) 50%, transparent); }
+    .coll div { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 16px; color: #fff; }
+    .coll h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.2; }
+    .coll p { margin: 4px 0 0; font-size: 12px; color: rgba(255, 255, 255, .8); }
+
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+    .product { display: flex; flex-direction: column; }
+    .thumb { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--line); }
+    .thumb img { transition: transform .5s; }
+    .product:hover .thumb img { transform: scale(1.04); }
+    .badges { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .badge { border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; }
+    .badge-sale { background: var(--brand); color: #fff; }
+    .badge-new { background: #fff; color: var(--ink); }
+    .badge-flash { background: var(--gold); color: var(--ink); }
+    .cat { margin: 12px 0 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .product h3 { margin: 4px 0 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .product h3 a:hover { color: var(--brand); }
+    .price { margin: 8px 0 0; font-weight: 600; }
+    .price s { margin-left: 8px; font-size: 13px; font-weight: 400; color: #a8a29e; }
+    .product .more-link { margin-top: 12px; }
+
+    .story { background: var(--brand); color: #fff; padding: 64px 0; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .story .eyebrow { color: var(--gold); }
+    .story h2 { margin: 12px 0 0; font-size: 36px; font-weight: 600; line-height: 1.2; }
+    .story p { max-width: 520px; line-height: 1.7; color: rgba(255, 255, 255, .85); }
+    .photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 24px; }
+
+    .rating-line { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; font-size: 14px; color: #57534e; }
+    .stars { color: var(--gold); letter-spacing: 2px; }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review { display: flex; flex-direction: column; margin: 0; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+    .review .stars { margin: 0; }
+    .review blockquote { flex: 1; margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: #44403c; }
+    .review figcaption { margin-top: 20px; font-size: 12px; font-weight: 600; }
+    .review figcaption span { font-weight: 400; color: var(--muted); }
+
+    /* Pied de page */
+    .site-footer { background: var(--ink); color: rgba(255, 255, 255, .75); padding-top: 56px; }
+    .site-footer a:hover { color: var(--gold); }
+    .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+    .foot .logo { color: #fff; }
+    .foot .logo span { color: var(--gold); }
+    .foot-text { font-size: 14px; line-height: 1.6; }
+    .foot h4 { margin: 0 0 16px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+    .foot ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+    .copy { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 48px; padding-top: 20px; padding-bottom: 20px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 12px; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-actions { margin-left: auto; }
+      .promise-grid, .collections, .products { grid-template-columns: repeat(2, 1fr); }
+      .story-grid { grid-template-columns: 1fr; }
+      .reviews { grid-template-columns: repeat(2, 1fr); }
+      .foot { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .promise-grid, .collections, .products, .reviews, .foot { grid-template-columns: 1fr; }
+      .head h2 { font-size: 26px; }
+      .hero-inner { min-height: 80vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Livraison offerte dès 50 000 FCFA · Douala et Yaoundé · Paiement MTN MoMo et Orange Money</div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="/">BELLA<span> SACS</span></a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="/boutique">Boutique</a>
+        <a href="/boutique#collections">Collections</a>
+        <a href="/promotions">Promotions</a>
+        <a href="/guide-des-tailles">Guide des tailles</a>
+        <a href="/blog">Blog</a>
+        <a href="/a-propos">À propos</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/connexion">Mon compte</a>
+        <a href="/panier">Panier</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="https://images.pexels.com/photos/1427701/pexels-photo-1427701.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=900&amp;w=1600" alt="Femme élégante portant un sac en cuir dans la ville" />
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Nouvelle collection · Douala et Yaoundé</p>
+        <h1>Le sac qui vous ressemble.</h1>
+        <p class="lead">Sacs à main, bandoulières, pochettes de soirée et cabas en raphia : des modèles pensés pour la femme camerounaise d’aujourd’hui, livrés partout au Cameroun.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/boutique">Découvrir la boutique →</a>
+          <a class="btn btn-light" href="/promotions">Ventes flash</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="promises">
+      <div class="wrap promise-grid">
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v11H1z"/><path d="M14 10h4l4 4v3h-8"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+          <div><strong>Livraison partout au Cameroun</strong><small>24 à 48 h à Douala et Yaoundé</small></div>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          <div><strong>MTN MoMo &amp; Orange Money</strong><small>Payez depuis votre téléphone</small></div>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg>
+          <div><strong>Retours sous 7 jours</strong><small>Échange simple et remboursement</small></div>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><strong>Commande sécurisée</strong><small>Données protégées, conformes au RGPD</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Collections</p>
+            <h2>Explorez nos univers</h2>
+          </div>
+          <a class="more-link" href="/boutique#collections">Voir toutes les collections →</a>
+        </div>
+        <div class="collections">
+          <a class="coll" href="/boutique?collection=cuir-essentiel#resultats">
+            <img src="https://images.pexels.com/photos/21897132/pexels-photo-21897132.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Cuir Essentiel" loading="lazy" />
+            <div><h3>Cuir Essentiel</h3><p>Des classiques qui durent</p></div>
+          </a>
+          <a class="coll" href="/boutique?collection=raphia-nature#resultats">
+            <img src="https://images.pexels.com/photos/31884285/pexels-photo-31884285.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Raphia Nature" loading="lazy" />
+            <div><h3>Raphia Nature</h3><p>Le savoir-faire des mains</p></div>
+          </a>
+          <a class="coll" href="/boutique?collection=soiree-or#resultats">
+            <img src="https://images.pexels.com/photos/38903744/pexels-photo-38903744.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Soirée Or" loading="lazy" />
+            <div><h3>Soirée Or</h3><p>Briller avec délicatesse</p></div>
+          </a>
+          <a class="coll" href="/boutique?collection=quotidien-urbain#resultats">
+            <img src="https://images.pexels.com/photos/14455755/pexels-photo-14455755.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Quotidien Urbain" loading="lazy" />
+            <div><h3>Quotidien Urbain</h3><p>Du bureau au marché</p></div>
+          </a>
+          <a class="coll" href="/boutique?collection=wax-heritage#resultats">
+            <img src="/images/products/wax-cabas.jpg" alt="Wax Héritage" loading="lazy" />
+            <div><h3>Wax Héritage</h3><p>Les couleurs de l’Afrique</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-top">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Coups de cœur</p>
+            <h2>Les favorites de la semaine</h2>
+          </div>
+          <a class="more-link" href="/boutique">Tout voir →</a>
+        </div>
+        <div class="products">
+          <article class="product">
+            <a class="thumb" href="/produit/sac-bonanjo">
+              <img src="https://images.pexels.com/photos/35324419/pexels-photo-35324419.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Sac Bonanjo" loading="lazy" />
+              <div class="badges"><span class="badge badge-sale">-14 %</span><span class="badge badge-new">Nouveau</span></div>
+            </a>
+            <p class="cat">Sacs à main · Marron cognac</p>
+            <h3><a href="/produit/sac-bonanjo">Sac Bonanjo</a></h3>
+            <p class="price">38&nbsp;500&nbsp;FCFA <s>45&nbsp;000&nbsp;FCFA</s></p>
+            <a class="more-link" href="/produit/sac-bonanjo">Voir le sac →</a>
+          </article>
+          <article class="product">
+            <a class="thumb" href="/produit/sac-bastos">
+              <img src="https://images.pexels.com/photos/7953286/pexels-photo-7953286.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Sac Bastos" loading="lazy" />
+            </a>
+            <p class="cat">Sacs bandoulière · Rouge &amp; noir</p>
+            <h3><a href="/produit/sac-bastos">Sac Bastos</a></h3>
+            <p class="price">42&nbsp;000&nbsp;FCFA</p>
+            <a class="more-link" href="/produit/sac-bastos">Voir le sac →</a>
+          </article>
+          <article class="product">
+            <a class="thumb" href="/produit/sac-akwa-prestige">
+              <img src="https://images.pexels.com/photos/21897127/pexels-photo-21897127.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Sac Akwa Prestige" loading="lazy" />
+              <div class="badges"><span class="badge badge-sale">-11 %</span></div>
+            </a>
+            <p class="cat">Sacs à main · Noir</p>
+            <h3><a href="/produit/sac-akwa-prestige">Sac Akwa Prestige</a></h3>
+            <p class="price">55&nbsp;000&nbsp;FCFA <s>62&nbsp;000&nbsp;FCFA</s></p>
+            <a class="more-link" href="/produit/sac-akwa-prestige">Voir le sac →</a>
+          </article>
+          <article class="product">
+            <a class="thumb" href="/produit/cabas-raphia-limbe">
+              <img src="https://images.pexels.com/photos/31884285/pexels-photo-31884285.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Cabas Raphia Limbé" loading="lazy" />
+              <div class="badges"><span class="badge badge-sale">-17 %</span></div>
+            </a>
+            <p class="cat">Cabas &amp; raphia · Naturel</p>
+            <h3><a href="/produit/cabas-raphia-limbe">Cabas Raphia Limbé</a></h3>
+            <p class="price">15&nbsp;000&nbsp;FCFA <s>18&nbsp;000&nbsp;FCFA</s></p>
+            <a class="more-link" href="/produit/cabas-raphia-limbe">Voir le sac →</a>
+          </article>
+          <article class="product">
+            <a class="thumb" href="/produit/pochette-bonapriso">
+              <img src="https://images.pexels.com/photos/38903744/pexels-photo-38903744.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Pochette Bonapriso" loading="lazy" />
+            </a>
+            <p class="cat">Pochettes &amp; soirée · Noir</p>
+            <h3><a href="/produit/pochette-bonapriso">Pochette Bonapriso</a></h3>
+            <p class="price">16&nbsp;500&nbsp;FCFA</p>
+            <a class="more-link" href="/produit/pochette-bonapriso">Voir le sac →</a>
+          </article>
+          <article class="product">
+            <a class="thumb" href="/produit/sac-ndokoti">
+              <img src="https://images.pexels.com/photos/14455755/pexels-photo-14455755.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=1000&amp;w=800" alt="Sac Ndokoti" loading="lazy" />
+              <div class="badges"><span class="badge badge-sale">-13 %</span><span class="badge badge-flash">Vente flash</span></div>
+            </a>
+            <p class="cat">Sacs bandoulière · Marron</p>
+            <h3><a href="/produit/sac-ndokoti">Sac Ndokoti</a></h3>
+            <p class="price">26&nbsp;000&nbsp;FCFA <s>30&nbsp;000&nbsp;FCFA</s></p>
+            <a class="more-link" href="/produit/sac-ndokoti">Voir le sac →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="wrap story-grid">
+        <div>
+          <p class="eyebrow">Notre histoire</p>
+          <h2>Un sac, une histoire, une femme.</h2>
+          <p>Bella Sacs est née d’une envie simple : offrir aux Camerounaises des sacs beaux, solides et accessibles, qui racontent nos savoir-faire, du raphia au wax.</p>
+          <a class="btn btn-white" href="/a-propos">Lire notre histoire →</a>
+        </div>
+        <div class="photo">
+          <img src="https://images.pexels.com/photos/8396312/pexels-photo-8396312.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=800&amp;w=1200" alt="Cliente qui choisit un sac en boutique" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Avis clients</p>
+            <h2>Elles nous font confiance</h2>
+          </div>
+          <a class="more-link" href="/avis">Tous les avis (6) →</a>
+        </div>
+        <p class="rating-line"><span class="stars" aria-hidden="true">★★★★★</span> 4.7 / 5 sur 6 avis</p>
+        <div class="reviews">
+          <figure class="review">
+            <p class="stars" aria-label="5 sur 5">★★★★★</p>
+            <blockquote>Commande passée un lundi, reçue le mercredi à Bonanjo. Le cuir est souple et les finitions impeccables. Je recommande !</blockquote>
+            <figcaption>Marie-Claire N. <span>· Douala</span></figcaption>
+          </figure>
+          <figure class="review">
+            <p class="stars" aria-label="5 sur 5">★★★★★</p>
+            <blockquote>J’ai payé avec MTN MoMo en deux clics. Le suivi de ma commande est clair et le livreur m’a appelée avant de passer.</blockquote>
+            <figcaption>Aïcha B. <span>· Yaoundé</span></figcaption>
+          </figure>
+          <figure class="review">
+            <p class="stars" aria-label="4 sur 5">★★★★☆</p>
+            <blockquote>Le cabas en raphia est exactement comme sur les photos. Livraison en 3 jours à Bafoussam, très satisfaite.</blockquote>
+            <figcaption>Brigitte M. <span>· Bafoussam</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <p class="logo">BELLA<span> SACS</span></p>
+        <p class="foot-text">Sacs à main, bandoulières, pochettes et cabas pour femmes, conçus au Cameroun. Le sac qui vous ressemble.</p>
+        <p class="foot-text">+237 699 000 000<br />contact@bellasacs.cm</p>
+      </div>
+      <div>
+        <h4>Boutique</h4>
+        <ul>
+          <li><a href="/boutique?category=sacs-a-main#resultats">Sacs à main</a></li>
+          <li><a href="/boutique?category=bandouliere#resultats">Sacs bandoulière</a></li>
+          <li><a href="/boutique?category=pochettes#resultats">Pochettes &amp; soirée</a></li>
+          <li><a href="/boutique?category=cabas#resultats">Cabas &amp; raphia</a></li>
+          <li><a href="/promotions">Promotions &amp; ventes flash</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Aide &amp; contact</h4>
+        <ul>
+          <li><a href="/faq">Foire aux questions</a></li>
+          <li><a href="/guide-des-tailles">Guide des tailles</a></li>
+          <li><a href="/avis">Avis clients</a></li>
+          <li><a href="/blog">Blog &amp; actualités</a></li>
+          <li><a href="/contact">Contact &amp; localisation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informations légales</h4>
+        <ul>
+          <li><a href="/cgv">Conditions générales de vente</a></li>
+          <li><a href="/mentions-legales">Mentions légales</a></li>
+          <li><a href="/confidentialite">Politique de confidentialité</a></li>
+          <li><a href="/retours">Retours &amp; remboursements</a></li>
+          <li><a href="/livraison">Livraison &amp; expédition</a></li>
+          <li><a href="/cookies">Gestion des cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap copy">
+      <span>© 2026 Bella Sacs · Tous droits réservés</span>
+      <span>Paiements : MTN MoMo · Orange Money · Visa · Mastercard</span>
+    </div>
+  </footer>
+</body>
+</html>
