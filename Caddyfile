@@ -1,0 +1,5 @@
+# HTTPS automatique pour le domaine défini dans .env (variable DOMAIN)
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
