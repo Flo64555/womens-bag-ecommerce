@@ -1,0 +1,15 @@
+# Dépendances et fichiers générés
+node_modules
+.next
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets : ne jamais publier le fichier .env
+.env
+.env.*
+!.env.example
+
+# Fichiers locaux
+public/telechargements
+.DS_Store
+*.log
