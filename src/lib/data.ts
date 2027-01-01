@@ -40,22 +40,25 @@ function sortFor(sort?: string) {
 
 export async function listProducts(f: ProductFilters = {}) {
   await ensureSeed();
-  const conditions: (SQL | undefined)[] = [];
+  const conditions: SQL[] = [];
   if (f.category) conditions.push(eq(products.category, f.category));
   if (f.collection) conditions.push(eq(products.collectionSlug, f.collection));
   if (f.q?.trim()) {
     const term = `%${f.q.trim()}%`;
-    conditions.push(or(ilike(products.name, term), ilike(products.description, term), ilike(products.color, term), ilike(products.material, term)));
+    conditions.push(or(ilike(products.name, term), ilike(products.description, term), ilike(products.color, term), ilike(products.material, term))!);
   }
   if (f.maxPrice) conditions.push(lte(products.price, f.maxPrice));
   if (f.onSale) conditions.push(sql`${products.compareAtPrice} > ${products.price}`);
   if (f.flash) conditions.push(eq(products.isFlashSale, true));
   if (f.featured) conditions.push(eq(products.isFeatured, true));
   if (f.excludeId) conditions.push(ne(products.id, f.excludeId));
+
+  const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
   return db
     .select()
     .from(products)
-    .where(and(...conditions))
+    .where(whereClause)
     .orderBy(...sortFor(f.sort))
     .limit(f.limit ?? 200);
 }
